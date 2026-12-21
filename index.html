@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泰华写作人协会｜组织沿革与文化生态图谱</title>
+<style>
+:root{
+ --ink:#18343b;--teal:#28636a;--teal2:#dcebea;--gold:#b58a50;--paper:#f6f4ee;
+ --white:#fffefa;--muted:#6c7776;--line:#d8dfda;--rose:#a9695b;--blue:#6b8493;
+ --shadow:0 12px 32px rgba(24,52,59,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+header{background:linear-gradient(120deg,#17383e,#285f64);color:#fff;padding:44px max(22px,calc((100vw - 1180px)/2)) 36px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-90px;top:-180px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
+.kicker{letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#c8d9d5}
+h1{font-family:"Songti SC","STSong",serif;font-size:clamp(28px,4vw,46px);font-weight:600;letter-spacing:.04em;margin:12px 0 8px}
+.subtitle{font-size:14px;color:#d9e5e1;max-width:760px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.meta span{font-size:11px;border:1px solid rgba(255,255,255,.28);border-radius:20px;padding:4px 10px;color:#e4eeeb}
+main{max-width:1180px;margin:0 auto;padding:26px 22px 64px}
+.intro{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;margin-bottom:22px}
+.panel,.stat{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.intro .panel{padding:20px 22px}
+.eyebrow{font-size:11px;color:var(--gold);font-weight:700;letter-spacing:.12em}
+h2{font-family:"Songti SC","STSong",serif;font-size:23px;margin:5px 0 10px}
+p{margin:7px 0;color:#405653;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:15px 16px}
+.stat strong{font-family:Georgia,serif;font-size:27px;color:var(--teal);display:block;line-height:1.2}
+.stat span{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 16px}
+nav button,.filter button{border:1px solid var(--line);background:#fffefa;color:var(--ink);border-radius:30px;padding:8px 14px;font-size:13px;cursor:pointer}
+nav button.active,.filter button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+section.view{display:none}
+section.view.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:18px 0 13px}
+.section-head p{font-size:12px;color:var(--muted);max-width:560px}
+.graph-layout{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,.8fr);gap:14px}
+.graphbox{background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:12px;min-height:550px;box-shadow:var(--shadow)}
+.graphbox svg{width:100%;height:570px;display:block}
+.edge{stroke:#b8c8c2;stroke-width:1.5;opacity:.8}
+.edge-label{font-size:10px;fill:#778581}
+.node{cursor:pointer;outline:none}
+.node circle{stroke:#fffefa;stroke-width:3;filter:drop-shadow(0 2px 3px rgba(0,0,0,.12))}
+.node text{font-size:12px;fill:#18343b;text-anchor:middle;pointer-events:none;font-weight:600}
+.node.selected circle{stroke:var(--gold);stroke-width:5}
+.node.dim{opacity:.13}
+.detail{background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:var(--shadow);min-height:250px}
+.detail h3{font-family:"Songti SC","STSong",serif;margin:7px 0;font-size:21px}
+.tag{display:inline-block;border-radius:20px;padding:3px 9px;background:var(--teal2);color:var(--teal);font-size:11px;margin:2px 4px 2px 0}
+.detail .source{font-size:11px;color:#8a918d;border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+.filter{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:10px 4px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.timeline{position:relative;padding:8px 0 8px 28px}
+.timeline:before{content:"";position:absolute;left:9px;top:16px;bottom:18px;width:1px;background:#b8c8c2}
+.t-item{position:relative;padding:0 0 18px 16px}
+.t-item:before{content:"";position:absolute;left:-23px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--teal);border:3px solid #e2eeeb}
+.t-year{font-family:Georgia,serif;color:var(--gold);font-size:16px;font-weight:bold}
+.t-card{background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-top:5px}
+.t-card strong{font-size:14px}
+.t-card p{font-size:12px;margin:4px 0 0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.info-card{background:#fffefa;border:1px solid var(--line);border-radius:13px;padding:16px}
+.info-card h3{font-family:"Songti SC","STSong",serif;font-size:18px;margin:4px 0 8px}
+.info-card .date{font-family:Georgia,serif;color:var(--gold);font-size:13px}
+.info-card p{font-size:12px}
+table{width:100%;border-collapse:collapse;background:#fffefa;border-radius:12px;overflow:hidden;font-size:13px}
+th{background:#e7efec;color:#25474b;text-align:left;font-weight:700}
+td,th{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin:12px 0 18px}
+.note{background:#f0eee6;border-left:3px solid var(--gold);padding:12px 15px;border-radius:0 9px 9px 0;font-size:12px;color:#596560;margin:15px 0}
+footer{margin-top:28px;border-top:1px solid var(--line);padding-top:15px;color:#7b8580;font-size:11px}
+@media(max-width:800px){.intro,.graph-layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.graphbox{min-height:420px}.graphbox svg{height:460px}}
+@media(max-width:520px){main{padding:18px 13px 42px}header{padding:32px 18px 28px}.cards{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.graphbox{padding:4px}.graphbox svg{height:360px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="kicker">OVERSEAS CHINESE LITERATURE · ASSOCIATION PROFILE</div>
+ <h1>泰华写作人协会</h1>
+ <div class="subtitle">组织沿革与文化生态图谱｜从社团筹建、组织传承到华文文学交流网络</div>
+ <div class="meta"><span>课程专题研究</span><span>第二部分 · 社团基本资料</span><span>资料范围：研究报告第 4—9 页</span></div>
+</header>
+<main>
+ <div class="intro">
+  <div class="panel">
+   <div class="eyebrow">RESEARCH OVERVIEW</div>
+   <h2>从地方写作社群到区域文学网络</h2>
+   <p>本图谱以现有研究报告“二、社团基本资料”为依据，将协会历史节点、历任会长、核心成员、代表性社刊及文化交流活动组织为可检索的关系网络。它呈现的是资料中能够确认的组织联系，不将一般参与、合作或创作关系擅自等同于正式职务。</p>
+   <div class="note">阅读提示：点击左侧关系图中的节点，可查看对应资料摘要；切换“历史沿革”“人物与组织”“社刊谱系”“交流活动”查看不同维度。关系图用于呈现资料结构，不代表完整会员名册或全部历史活动。</div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>1981</strong><span>开始酝酿筹备</span></div>
+   <div class="stat"><strong>1986</strong><span>正式成立（4 月 12 日）</span></div>
+   <div class="stat"><strong>4 位</strong><span>资料列出的历任会长</span></div>
+   <div class="stat"><strong>3 种</strong><span>代表性期刊／社刊</span></div>
+  </div>
+ </div>
+
+ <nav>
+  <button class="active" data-view="network">组织关系图</button>
+  <button data-view="timeline">历史沿革</button>
+  <button data-view="people">历任会长与核心成员</button>
+  <button data-view="journals">代表性期刊</button>
+  <button data-view="events">文化交流活动</button>
+ </nav>
+
+ <section id="network" class="view active">
+  <div class="section-head"><div><div class="eyebrow">01 / RELATIONSHIP MAP</div><h2>协会组织关系网络</h2></div><p>以协会为中心节点，连接领导者、核心成员、社刊与交流活动。选择类别可突出相应关系。</p></div>
+  <div class="filter" id="filters">
+   <button class="active" data-filter="all">全部关系</button><button data-filter="person">人物</button><button data-filter="journal">社刊</button><button data-filter="event">活动</button><button data-filter="history">历史节点</button>
+  </div>
+  <div class="graph-layout">
+   <div class="graphbox"><svg id="graph" viewBox="0 0 760 560" role="img" aria-label="泰华写作人协会组织关系图"></svg>
+    <div class="legend">
+     <span><i class="dot" style="background:#28636a"></i>社团</span><span><i class="dot" style="background:#b58a50"></i>会长／人物</span><span><i class="dot" style="background:#6b8493"></i>社刊</span><span><i class="dot" style="background:#a9695b"></i>文化交流活动</span><span><i class="dot" style="background:#93a99c"></i>历史节点</span>
+    </div>
+   </div>
+   <aside class="detail" id="detail"><span class="tag">中心节点</span><h3>泰华写作人协会</h3><p>1986 年 4 月 12 日正式成立。1981 年开始酝酿筹备，1983 年春组织筹委会。</p><p>协会在资料中呈现出三条主要组织脉络：人员治理、社刊出版与跨区域文学交流。</p><div class="source">资料依据：研究报告第 4—9 页；来源编号 S4、S5、S6、S8。</div></aside>
+  </div>
+ </section>
+
+ <section id="timeline" class="view">
+  <div class="section-head"><div><div class="eyebrow">02 / HISTORICAL DEVELOPMENT</div><h2>历史沿革大事记</h2></div><p>根据报告所列节点排序；“筹备”“成立”“更名”“参与交流”“换届”分别呈现，不将活动节点误写为组织制度变更。</p></div>
+  <div class="panel" style="padding:22px"><div class="timeline" id="timelineList"></div></div>
+ </section>
+
+ <section id="people" class="view">
+  <div class="section-head"><div><div class="eyebrow">03 / PEOPLE & GOVERNANCE</div><h2>历任会长与核心成员</h2></div><p>职务与任期均按现有报告转录；对资料中任期交叠、姓名信息不完整之处保留原状并作提示。</p></div>
+  <h3 style="font-family:'Songti SC',serif">历任会长</h3>
+  <div class="table-wrap"><table><thead><tr><th>姓名</th><th>任期（届次／起止时间）</th><th>身份与贡献（据报告）</th></tr></thead><tbody>
+   <tr><td><b>方思若</b></td><td>第 1—4 届、第 7 届<br>约 1986—1994 年及 1994—1996 年</td><td>首任会长、主要发起人与奠基者；资深报人，曾任《新中原报》董事长；参与领导《风雨耀华力》接龙小说创作。</td></tr>
+   <tr><td><b>司马攻</b></td><td>第 5—6 届、第 8—14 届<br>1990—1994 年及 1996—2010 年</td><td>泰华微型小说代表作家与重要推动者；报告称其任内主导协会于 1990 年更名。</td></tr>
+   <tr><td><b>梦莉</b></td><td>第 15—21 届<br>2010 年 3 月—2025 年 2 月</td><td>著名散文作家；代表作《烟湖更添一段愁》《在月光下砌座小塔》等。</td></tr>
+   <tr><td><b>陈婵玉</b></td><td>第 22 届<br>2025 年 2 月当选至今</td><td>报告列其兼任聿怀中学泰国校友会理事长、泰国华文教师公会永远名誉主席。</td></tr>
+  </tbody></table></div>
+  <h3 style="font-family:'Songti SC',serif">核心成员（报告所列）</h3>
+  <div class="table-wrap"><table><thead><tr><th>姓名</th><th>协会职务／身份</th><th>创作领域与代表性信息</th></tr></thead><tbody>
+   <tr><td><b>岭南人</b></td><td>协会元老与发起人之一</td><td>泰华文坛资深诗人，亦写散文与评论。</td></tr>
+   <tr><td><b>白翎（李友忠）</b></td><td>协会首任秘书，后连续担任秘书长十二届（24 年）</td><td>资深报人，长期主编文艺版；以散文创作为主，也参与微型小说推动。</td></tr>
+   <tr><td><b>年腊梅</b></td><td>协会财政、早期重要理事</td><td>重要小说家，擅长长篇小说与散文；代表作《湄南河恋歌》。</td></tr>
+   <tr><td><b>曾心</b></td><td>曾任理事、副会长</td><td>散文、诗歌、短篇小说、微型小说及评论；倡导六行以内小诗。</td></tr>
+   <tr><td><b>陈博文</b></td><td>曾任副会长</td><td>小说家、杂文作者；作品题材常涉及泰国农民与底层生活。</td></tr>
+   <tr><td><b>温晓云</b></td><td>曾任理事、秘书长／副秘书长</td><td>创作微型小说、闪小说和散文；代表作《在海一方》。</td></tr>
+   <tr><td><b>杨玲</b></td><td>曾任理事、副秘书长／副会长；《泰华文学》编委</td><td>创作微型小说、散文、小诗及翻译；代表作《曼谷奇遇》《淡如水》等。</td></tr>
+  </tbody></table></div>
+  <div class="note"><b>资料审慎说明：</b>报告中方思若与司马攻的届次／年份区间存在交叠（如 1990—1994 年），本图谱不擅自调整或推断具体届次对应关系，建议最终提交前对照协会原始会史或理事会资料核实。核心成员名单为报告列举，不应表述为完整会员名册；“岭南人”姓名括注在扫描表格中不完整，故仅保留笔名。</div>
+ </section>
+
+ <section id="journals" class="view">
+  <div class="section-head"><div><div class="eyebrow">04 / PUBLICATION LINEAGE</div><h2>代表性期刊（社刊）</h2></div><p>三种刊物在出版频率、文体定位与功能上各有侧重，共同构成协会的文学展示、创作培育与成果汇集机制。</p></div>
+  <div class="cards">
+   <article class="info-card"><div class="date">1999.07.01 创刊</div><h3>《泰华文学》</h3><span class="tag">综合性纯文学季刊</span><p>宗旨为传承弘扬中华文化、展示泰华作品、开展文学交流与研究；报告提及设有网络版并发布征稿启事。</p></article>
+   <article class="info-card"><div class="date">2017.04.01 创刊</div><h3>《微园》</h3><span class="tag">微型小说／闪小说期刊</span><p>体裁定位集中，强调贴近泰国社会现实、形式灵活与创新，体现协会对短篇幅叙事文体的持续推动。</p></article>
+   <article class="info-card"><div class="date">1987 年出版</div><h3>《泰华文学年刊》</h3><span class="tag">不定期综合性年刊</span><p>汇集 60 余位新老作家的百余篇作品，涵盖小说、散文、诗歌、戏剧、评论等体裁，呈现早期泰华文坛创作面貌。</p></article>
+  </div>
+  <div class="note">说明：报告所列《泰华文学年刊》创刊／出版时间为 1987 年；其余两刊列有具体创刊日期。此处沿用报告用语，不将“不定期年刊”改写为严格年度连续出版物。</div>
+ </section>
+
+ <section id="events" class="view">
+  <div class="section-head"><div><div class="eyebrow">05 / CULTURAL EXCHANGE</div><h2>主要文化交流活动总览</h2></div><p>选取报告“主要文化交流活动总览”中可辨识的活动条目，按时间排列。此处只展示第二部分已整理的信息，不代替第三部分的十大活动图文卡。</p></div>
+  <div class="cards" id="eventCards"></div>
+ </section>
+
+ <footer>
+  <b>资料说明与引用范围</b><br>
+  本页面依据用户上传的《泰华写作人协会研究（社团·社刊专题）》中“二、社团基本资料”部分制作，主要对应 PDF 第 4—9 页（历史沿革、历任会长、核心成员、代表性期刊、主要文化交流活动总览）。报告内部来源编号沿用 S4、S5、S6、S7、S8；完整书目信息请以原报告附录“资料来源清单”为准。<br>
+  本页面为资料结构化与可视化呈现，不构成对所有历史事实的独立考证；未见于该部分的细节不作补写。
+ </footer>
+</main>
+<script>
+const nodes=[
+{id:'soc',label:'泰华写作人协会',type:'society',x:380,y:285,r:43,desc:'1986 年 4 月 12 日正式成立。1981 年开始酝酿筹备，1983 年春组织筹委会。协会更名为“泰国华文作家协会”的时间，报告记为 1990 年。',source:'第 4 页；来源 S4、S5'},
+{id:'gov',label:'组织治理',type:'hub',x:380,y:95,r:30,desc:'组织治理层：历任会长与协会管理骨干。该分组用于呈现报告中明确记载的职务关系。',source:'第 5—6 页；来源 S4、S5、S6、S7、S8'},
+{id:'core',label:'核心成员',type:'hub',x:115,y:285,r:30,desc:'核心成员层：报告列举的协会元老、发起人、秘书长、理事及副会长。此名单为报告列举，不代表完整会员名册。',source:'第 5—6 页；来源 S4、S5、S7、S8'},
+{id:'pub',label:'社刊出版',type:'hub',x:380,y:485,r:30,desc:'出版传播层：协会相关文学刊物与年刊，承担作品展示、创作培育和文学成果汇集等功能。',source:'第 7 页；来源 S4'},
+{id:'exchange',label:'文化交流',type:'hub',x:645,y:285,r:30,desc:'对外交流层：协会参与、主办或协办的文学会议、文艺营及座谈活动。',source:'第 7—9 页；来源 S4、S5、S6、S8'},
+{id:'fang',label:'方思若',type:'person',x:275,y:35,r:22,desc:'首任会长、主要发起人与奠基者；资深报人，曾任《新中原报》董事长；参与领导《风雨耀华力》接龙小说创作。',source:'第 5 页；来源 S4'},
+{id:'sima',label:'司马攻',type:'person',x:380,y:25,r:22,desc:'泰华微型小说代表作家与重要推动者。报告称其任内主导协会于 1990 年更名。',source:'第 5 页；来源 S5'},
+{id:'meng',label:'梦莉',type:'person',x:485,y:35,r:22,desc:'第 15—21 届会长（2010 年 3 月—2025 年 2 月）；著名散文作家。',source:'第 5 页；来源 S4、S6'},
+{id:'chen',label:'陈婵玉',type:'person',x:585,y:90,r:22,desc:'第 22 届会长，2025 年 2 月当选至今。',source:'第 5 页；来源 S6'},
+{id:'ling',label:'岭南人',type:'person',x:35,y:190,r:21,desc:'协会元老与发起人之一；泰华文坛资深诗人，亦写散文与评论。',source:'第 5 页；来源 S4、S5'},
+{id:'bailing',label:'白翎',type:'person',x:35,y:285,r:21,desc:'协会首任秘书，后连续担任秘书长十二届（24 年）；资深报人、散文作者。',source:'第 6 页；来源 S4'},
+{id:'nian',label:'年腊梅',type:'person',x:35,y:380,r:21,desc:'协会财政、早期重要理事；重要小说家，代表作《湄南河恋歌》。',source:'第 6 页；来源 S4、S7'},
+{id:'zeng',label:'曾心',type:'person',x:110,y:465,r:21,desc:'曾任理事、副会长；创作领域包括散文、诗歌、短篇小说、微型小说及评论。',source:'第 6 页；来源 S4、S7'},
+{id:'chenbo',label:'陈博文',type:'person',x:210,y:510,r:21,desc:'曾任副会长；小说家，作品题材常涉及泰国农民与底层生活。',source:'第 6 页；来源 S8'},
+{id:'wen',label:'温晓云',type:'person',x:135,y:105,r:21,desc:'曾任理事、秘书长／副秘书长；创作微型小说、闪小说和散文。',source:'第 6 页；来源 S4'},
+{id:'yang',label:'杨玲',type:'person',x:230,y:175,r:21,desc:'曾任理事、副秘书长／副会长，也是《泰华文学》编委；创作微型小说、散文、小诗及翻译。',source:'第 6 页；来源 S4'},
+{id:'taihua',label:'《泰华文学》',type:'journal',x:275,y:555,r:22,desc:'1999 年 7 月 1 日创刊，综合性纯文学季刊；宗旨包括传承弘扬中华文化、展示泰华作品、文学交流与研究。',source:'第 7 页；来源 S4'},
+{id:'weiyuan',label:'《微园》',type:'journal',x:380,y:555,r:22,desc:'2017 年 4 月 1 日创刊，微型小说、闪小说期刊；强调贴近泰国社会现实、形式灵活与创新。',source:'第 7 页；来源 S4'},
+{id:'yearbook',label:'《泰华文学年刊》',type:'journal',x:485,y:555,r:22,desc:'1987 年出版的不定期综合性文学选集，汇集 60 余位新老作家的百余篇作品。',source:'第 7 页；来源 S4'},
+{id:'e86',label:'深圳文艺座谈会',type:'event',x:725,y:110,r:21,desc:'1986 年 9 月。协会成立当年派岭南人、白翎、许静华赴深圳参会，开启对华文学交流。',source:'第 7 页；来源 S4'},
+{id:'e87',label:'访华团／香港座谈',type:'event',x:725,y:195,r:21,desc:'1987 年 9 月访华团访问昆明、成都、西安、北京、杭州、广州等地；同年 12 月赴港参加文学世界作家诗人座谈会。',source:'第 8 页；来源 S4、S5'},
+{id:'e90',label:'第二届亚细安文艺营',type:'event',x:725,y:280,r:21,desc:'1990 年 3 月，曼谷主办。泰国首次轮值主办该区域文学机制，标志协会从参与者转向组织者。',source:'第 8 页；来源 S4'},
+{id:'e96',label:'世界华文微型小说研讨会',type:'event',x:725,y:365,r:21,desc:'1996 年 11 月，报告称来自 12 个国家和地区的 80 余位作家学者与会，是协会主办的重要国际学术会议。',source:'第 8 页；来源 S8'},
+{id:'e98',label:'第六届亚细安文艺营',type:'event',x:725,y:450,r:21,desc:'1998 年 6 月，泰国第二次轮值主办亚细安文艺营，进一步巩固协会在东南亚华文文学区域网络中的角色。',source:'第 8 页；来源 S5'},
+{id:'e10',label:'第十二届亚细安文艺营',type:'event',x:625,y:510,r:21,desc:'2010 年 10 月，泰国第三次主办；梦莉主持开幕式。',source:'第 9 页；来源 S4'},
+{id:'e16',label:'第十一届世界华文微型小说研讨会',type:'event',x:725,y:535,r:21,desc:'2016 年 9 月，来自 18 个国家和地区的一百多位作家学者参会，并同期举办第二届世界华文微型小说双年奖颁奖。',source:'第 9 页；来源 S4'},
+{id:'e17',label:'东南亚华文文学研讨会',type:'event',x:610,y:165,r:21,desc:'2017 年 12 月，泰华作协主办、厦门市东南亚华文文学研究会协办，强化与中国学术机构合作。',source:'第 9 页；来源 S4'},
+{id:'e25',label:'2025 泰华文学座谈会',type:'event',x:610,y:365,r:21,desc:'2025 年 4 月，陈婵玉会长主持，议题包括协会回顾与前瞻、创作灵感及人工智能对文学创作的影响。',source:'第 9 页；来源 S5'},
+{id:'e26',label:'第十九届亚细安华文文艺营',type:'event',x:610,y:450,r:21,desc:'2026 年 9 月，泰国第四次轮值主办；与协会成立四十周年庆典同期举行。此为报告所列活动信息。',source:'第 9 页；来源 S4、S6'}
+];
+const edges=[
+['soc','gov','组织治理'],['soc','core','成员构成'],['soc','pub','出版传播'],['soc','exchange','对外交流'],
+['gov','fang','首任会长'],['gov','sima','会长'],['gov','meng','会长'],['gov','chen','会长'],
+['core','ling','发起／元老'],['core','bailing','秘书长'],['core','nian','理事／财政'],['core','zeng','理事／副会长'],['core','chenbo','副会长'],['core','wen','理事／秘书长'],['core','yang','理事／副会长'],
+['pub','taihua','创办／出版'],['pub','weiyuan','创办／出版'],['pub','yearbook','出版'],
+['exchange','e86','参与'],['exchange','e87','组织／参与'],['exchange','e90','主办'],['exchange','e96','主办'],['exchange','e98','主办'],['exchange','e10','主办'],['exchange','e16','主办'],['exchange','e17','主办'],['exchange','e25','主办'],['exchange','e26','主办'],
+['yang','taihua','编委'],['meng','e10','主持开幕'],['chen','e25','主持']
+];
+const colors={society:'#204f55',hub:'#28636a',person:'#b58a50',journal:'#6b8493',event:'#a9695b',history:'#93a99c'};
+let activeFilter='all', selected='soc';
+const svg=document.getElementById('graph');
+function draw(){
+ const visible=n=>activeFilter==='all'||(activeFilter==='person'&&n.type==='person')||(activeFilter==='journal'&&n.type==='journal')||(activeFilter==='event'&&n.type==='event')||(activeFilter==='history'&&n.type==='history')||n.type==='society'||n.type==='hub';
+ let s=`<defs>
+ <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#9aada7"/></marker>
+ <radialGradient id="bgGlow"><stop offset="0" stop-color="#edf4f0"/><stop offset="1" stop-color="#fffefa"/></radialGradient>
+ </defs>
+ <rect x="0" y="0" width="760" height="560" rx="12" fill="url(#bgGlow)"/>
+ <rect x="8" y="8" width="744" height="544" rx="10" fill="none" stroke="#e3e9e4"/>
+ <text x="380" y="18" text-anchor="middle" font-size="10" fill="#83918b" letter-spacing="2">ORGANIZATIONAL ECOSYSTEM</text>
+ <rect x="255" y="10" width="250" height="112" rx="18" fill="#f4eee2" opacity=".7" stroke="#e6d8c2" stroke-dasharray="4 4"/>
+ <text x="380" y="119" text-anchor="middle" font-size="10" fill="#9a8057">治理层</text>
+ <rect x="8" y="130" width="245" height="405" rx="18" fill="#eef3ef" opacity=".8" stroke="#dbe5de" stroke-dasharray="4 4"/>
+ <text x="22" y="151" font-size="10" fill="#718b7c">成员层</text>
+ <rect x="255" y="505" width="250" height="48" rx="15" fill="#eaf0f4" opacity=".9" stroke="#d7e1e7"/>
+ <text x="380" y="498" text-anchor="middle" font-size="10" fill="#6b8493">出版传播层</text>
+ <rect x="590" y="35" width="160" height="510" rx="18" fill="#f5ece9" opacity=".8" stroke="#eadbd6" stroke-dasharray="4 4"/>
+ <text x="670" y="28" text-anchor="middle" font-size="10" fill="#a9695b">对外交流层</text>`;
+ edges.forEach(([a,b,label])=>{
+  const A=nodes.find(n=>n.id===a),B=nodes.find(n=>n.id===b);
+  if(!A||!B)return;
+  const dim=!(visible(A)&&visible(B));
+  const mx=(A.x+B.x)/2, my=(A.y+B.y)/2;
+  const dx=B.x-A.x,dy=B.y-A.y,len=Math.sqrt(dx*dx+dy*dy)||1;
+  const nx=-dy/len*5,ny=dx/len*5;
+  s+=`<g opacity="${dim?.08:.9}"><path d="M${A.x},${A.y} Q${mx+nx},${my+ny} ${B.x},${B.y}" fill="none" stroke="${a==='soc'?'#79958e':'#b6c4bd'}" stroke-width="${a==='soc'?2.2:1.35}" marker-end="url(#arrow)"/>`;
+  if(a!=='soc' && a!=='gov' && a!=='core' && a!=='pub' && a!=='exchange'){
+   s+=`<text x="${mx+nx*1.5}" y="${my+ny*1.5-3}" text-anchor="middle" font-size="9" fill="#71817a" paint-order="stroke" stroke="#fffefa" stroke-width="3">${label}</text>`;
+  }
+  s+='</g>';
+ });
+ nodes.forEach(n=>{
+  const dim=!visible(n),sel=n.id===selected;
+  const radius=n.type==='hub'?n.r:n.r;
+  s+=`<g class="node ${sel?'selected':''} ${dim?'dim':''}" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.label}">
+   <circle cx="${n.x}" cy="${n.y}" r="${radius+5}" fill="${colors[n.type]}" opacity=".10"/>
+   <circle cx="${n.x}" cy="${n.y}" r="${radius}" fill="${colors[n.type]}" stroke="${n.type==='hub'?'#ffffff':'#fffefa'}" stroke-width="${n.type==='hub'?2:3}"/>
+   <text x="${n.x}" y="${n.y+radius+14}">${n.label.length>13?n.label.slice(0,12)+'…':n.label}</text></g>`;
+ });
+ svg.innerHTML=s;
+ svg.querySelectorAll('.node').forEach(g=>{
+  const choose=()=>{selected=g.dataset.id;draw();showDetail(selected)};
+  g.addEventListener('click',choose);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});
+ });
+}
+function showDetail(id){
+ const n=nodes.find(x=>x.id===id);if(!n)return;
+ const typeName={society:'社团核心',hub:'关系分组',person:'人物节点',journal:'社刊节点',event:'活动节点',history:'历史节点'}[n.type];
+ document.getElementById('detail').innerHTML=`<span class="tag">${typeName}</span><h3>${n.label}</h3><p>${n.desc}</p><div class="source">资料定位：${n.source}</div>`;
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('section.view').forEach(x=>x.classList.toggle('active',x.id===b.dataset.view));
+}));
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('active',x===b));activeFilter=b.dataset.filter;draw();
+}));
+draw();
+
+const milestones=[
+['1981','开始酝酿筹备','泰华部分文友开始筹备协会。','S4'],
+['1983 年春','组织筹委会','泰华部分文友组织“泰华写作人协会”筹委会。','S4'],
+['1986 年 4 月 12 日','正式成立','协会正式成立。','S5'],
+['1986 年 9 月','深圳文艺座谈会','协会成立当年派代表赴深圳参会，开启对华文学交流。','S4'],
+['1990 年','协会更名','换届新理事会通过将“泰华写作人协会”更名为“泰国华文作家协会”。','S5'],
+['1993 年','参与世界华文微型小说大赛','协会作为联办单位，参与“春兰·世界华文微型小说大赛”。','S5'],
+['2025 年 2 月','举行换届改选','协会举行换届改选；陈婵玉当选第 22 届会长。','S5、S6']
+];
+document.getElementById('timelineList').innerHTML=milestones.map(m=>`<div class="t-item"><div class="t-year">${m[0]}</div><div class="t-card"><strong>${m[1]}</strong><p>${m[2]}</p><small style="color:#8a918d">来源编号：${m[3]}</small></div></div>`).join('');
+
+const events=[
+['1986 年 9 月','深圳文艺座谈会','协会成立当年派岭南人、白翎、许静华赴深圳参会，开启对华文学交流。','S4'],
+['1987 年 9 月','泰华写作人协会访华团','方思若率团访问昆明、成都、西安、北京、杭州、广州等地，并会见中国作家。','S4、S5'],
+['1987 年 12 月','香港文学世界作家诗人座谈会','方思若率何韵、梦莉、岭南人、范模士、白翎赴港，与多地作家诗人会面。','S4'],
+['1990 年 3 月','第二届亚细安华文文艺营（曼谷主办）','泰国首次轮值主办该区域文学机制，协会由参与者转为组织者。','S4'],
+['1991 年 7 月','香港世界华文文学研讨会','司马攻赴会并发表《泰华文学的处境》，讨论泰华文学的定位与困境。','S4'],
+['1996 年 11 月','第二届世界华文微型小说研讨会','报告记载来自 12 个国家和地区的 80 余位作家学者与会。','S8'],
+['1998 年 6 月','第六届亚细安华文文艺营','泰国第二次轮值主办，巩固协会在东南亚华文文学区域网络中的角色。','S5'],
+['2010 年 10 月','第十二届亚细安华文文艺营','泰国第三次主办，梦莉主持开幕式。','S4'],
+['2016 年 9 月','第十一届世界华文微型小说研讨会暨作协三十周年庆典','来自 18 个国家和地区的一百多位作家学者参会。','S4'],
+['2017 年 12 月','第十二届东南亚华文文学研讨会','泰华作协主办，厦门市东南亚华文文学研究会协办。','S4'],
+['2025 年 4 月','2025 年泰华文学座谈会','陈婵玉会长主持，讨论协会发展、创作灵感及人工智能对文学创作的影响。','S5'],
+['2026 年 9 月','第十九届亚细安华文文艺营暨作协四十周年庆典','泰国第四次轮值主办，报告记载八国华文作家齐聚曼谷。','S4、S6']
+];
+document.getElementById('eventCards').innerHTML=events.map(e=>`<article class="info-card"><div class="date">${e[0]}</div><h3>${e[1]}</h3><p>${e[2]}</p><small style="color:#8a918d">来源编号：${e[3]}</small></article>`).join('');
+</script>
+</body>
+</html>
